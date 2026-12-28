@@ -1,109 +1,112 @@
-const toggle = document.querySelector(".menu-toggle");
-const links = document.querySelector(".nav-links");
-if (toggle && links) {
-  toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
+"use strict";
+
+const navToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+    navToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Toggle navigation");
   });
-  links.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      links.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    }),
-  );
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Toggle navigation");
+    });
+  });
 }
+
 const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
-const form = document.getElementById("contactForm");
-if (form) {
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const subject = encodeURIComponent(
-      "Portfolio contact from " + d.get("name"),
-    );
+if (year) year.textContent = String(new Date().getFullYear());
+
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    if (!name || !email || !message) return;
+
+    const subject = encodeURIComponent("Portfolio enquiry from " + name);
     const body = encodeURIComponent(
-      "Hi Sajid,\n\n" +
-        d.get("message") +
-        "\n\nFrom: " +
-        d.get("name") +
-        " (" +
-        d.get("email") +
-        ")",
+      "Hi Sajid,\n\n" + message + "\n\nFrom: " + name + " (" + email + ")"
     );
     window.location.href =
-      "mailto:raian.12511010.cse@gmail.com?subject=" +
-      subject +
-      "&body=" +
-      body;
+      "mailto:raian.12511010.cse@gmail.com?subject=" + subject + "&body=" + body;
   });
 }
-/* =====================================
-   DARK MODE TOGGLE
-===================================== */
-/* =====================================
-   DARK MODE TOGGLE
-===================================== */
 
+/* Theme preference persists across visits. */
 (() => {
   const root = document.documentElement;
   const toggle = document.getElementById("themeToggle");
   const icon = document.getElementById("themeIcon");
-
   const storageKey = "sajid-portfolio-theme";
 
-  function getInitialTheme() {
+  const readTheme = () => {
     try {
-      const savedTheme = localStorage.getItem(storageKey);
-
-      if (savedTheme === "light" || savedTheme === "dark") {
-        return savedTheme;
-      }
-    } catch (error) {
-      // Continue with system preference.
+      const saved = localStorage.getItem(storageKey);
+      return saved === "dark" || saved === "light" ? saved : "light";
+    } catch {
+      return "light";
     }
+  };
 
-    return window.matchMedia?.("(prefers-color-scheme: dark)")
-      .matches
-      ? "dark"
-      : "light";
-  }
-
-  function applyTheme(theme, save = true) {
+  const applyTheme = (theme, persist = true) => {
     root.dataset.theme = theme;
-
-    const isDark = theme === "dark";
-
-    if (icon) {
-      icon.textContent = isDark ? "☀️" : "🌙";
-    }
-
+    const dark = theme === "dark";
+    if (icon) icon.textContent = dark ? "☀" : "☾";
     if (toggle) {
-      const label = isDark
-        ? "Switch to light mode"
-        : "Switch to dark mode";
-
+      const label = dark ? "Switch to light mode" : "Switch to dark mode";
       toggle.setAttribute("aria-label", label);
       toggle.setAttribute("title", label);
     }
-
-    if (save) {
-      try {
-        localStorage.setItem(storageKey, theme);
-      } catch (error) {
-        // Theme still works without localStorage.
-      }
+    if (persist) {
+      try { localStorage.setItem(storageKey, theme); } catch { /* Storage may be blocked. */ }
     }
-  }
+  };
 
-  // Initialize theme even if the toggle button is missing.
-  applyTheme(getInitialTheme(), false);
-
+  applyTheme(readTheme(), false);
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const currentTheme = root.dataset.theme || "light";
-
-      applyTheme(currentTheme === "dark" ? "light" : "dark");
+      applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
     });
   }
 })();
+
+/* Reveal content gently as it enters the viewport. */
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+/* Keep the current section reflected in the desktop navigation. */
+const observedSections = document.querySelectorAll("main section[id]");
+if ("IntersectionObserver" in window && navLinks && observedSections.length) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.querySelectorAll("a").forEach((link) => {
+        const current = link.getAttribute("href") === "#" + entry.target.id;
+        link.classList.toggle("active", current);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  observedSections.forEach((section) => sectionObserver.observe(section));
+}
