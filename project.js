@@ -78,6 +78,30 @@ const projects = {
       "Potential improvements include clearer progress summaries, accessible data visualizations, improved form validation, and expanded documentation."
   },
 
+  fixmate: {
+    title: "FixMate",
+    category: "Full-Stack Service Booking Platform",
+    summary: "A home repair service marketplace with customer, technician, and administrator workflows.",
+    demo: "https://fixmate-client-psi.vercel.app/",
+    repo: "https://github.com/sajidraian/fixmate-client",
+    image: "assets/fixmate-preview.svg",
+    imageAlt: "FixMate home repair service booking dashboard illustration",
+
+    tags: ["React", "JavaScript", "Node.js", "Express.js", "MongoDB", "Stripe"],
+
+    description:
+      "FixMate is a full-stack service booking and management platform. Customers can browse, search, and filter repair services, create bookings, track request status, complete checkout, view invoices, and leave ratings after eligible bookings. Technicians can manage service listings and booking progress, while administrators can review listings, manage roles, and oversee bookings and platform statistics.",
+
+    stack:
+      "Frontend: React, JavaScript, and Tailwind CSS. Backend: Node.js and Express.js. Database: MongoDB. Payments: Stripe Checkout. The frontend source code is available in the linked GitHub repository.",
+
+    challenges:
+      "The project brings together separate customer, technician, and administrator experiences. Important implementation areas include protected role-based actions, booking state transitions, service listing review, payment completion, invoice access, and rating eligibility rules.",
+
+    future:
+      "Potential next steps include broader automated test coverage, stronger booking notifications, expanded service-provider analytics, and further accessibility improvements."
+  },
+
   devstack: {
     title: "Dev Stack Builder",
     category: "Developer Tool",
