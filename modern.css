@@ -336,3 +336,82 @@ img { display: block; max-width: 100%; }
   .proof-item strong { font-size: 24px; }
   .proof-item small { font-size: 9px; }
 }
+
+
+/* Portfolio refinement — editorial hierarchy, clearer project priorities, and polished interactions */
+:root { --max: 1240px; --radius: 26px; }
+::selection { color: var(--accent-ink); background: var(--accent); }
+.site-header { background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.nav { min-height: 84px; }
+.brand-symbol { width: 39px; height: 39px; border-radius: 13px; }
+.nav-links a { position: relative; padding: 9px 0; }
+.nav-links a::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 2px; content: ""; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.hero { padding-top: 104px; padding-bottom: 54px; }
+.hero-grid { min-height: 590px; }
+.hero h1 { max-width: 850px; font-size: clamp(60px, 8vw, 108px); }
+.hero-lead { max-width: 590px; }
+.portrait-frame { width: min(330px, 78%); border-radius: 48% 48% 30px 30px; }
+.portrait-backdrop { width: min(420px, 96%); }
+.float-label { border-color: rgba(201,250,87,.18); }
+.proof-item { padding-block: 31px; }
+.proof-item strong { font-size: 32px; }
+.section { padding-block: 124px; }
+.section-title { font-size: clamp(42px, 5.5vw, 72px); }
+.work-head { margin-bottom: 50px; }
+.work-grid { align-items: stretch; }
+/* Lead with the two strongest product case studies, then show BloodBridge. */
+.work-card--fix { order: 1; grid-column: span 6; }
+.work-card--studio { order: 2; grid-column: span 6; }
+.work-card--blood { order: 3; grid-column: 1 / -1; }
+.work-card--fix .work-visual, .work-card--studio .work-visual { min-height: 320px; }
+.work-card--blood .work-visual { min-height: 390px; }
+.work-visual { isolation: isolate; }
+.work-visual::after { position: absolute; z-index: 1; inset: auto 0 0; height: 32%; content: ""; pointer-events: none; background: linear-gradient(transparent, rgba(7,13,8,.18)); }
+.work-body { padding: 29px 30px 31px; }
+.work-body h3 { font-size: 30px; }
+.work-body p { font-size: 13.5px; }
+.work-tags span { padding: 7px 10px; }
+.secondary-work { padding: 28px; }
+.secondary-work h3 { font-size: 23px; }
+.toolkit-card { min-height: 190px; padding: 27px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.toolkit-card:hover { transform: translateY(-4px); border-color: rgba(138,184,45,.55); box-shadow: var(--shadow); }
+.journey-card { transition: transform .22s ease, border-color .22s ease; }
+.journey-card:hover { transform: translateY(-4px); border-color: rgba(201,250,87,.38); }
+.contact-form { border-radius: 24px; }
+.contact-form input, .contact-form textarea { min-height: 48px; font: inherit; font-size: 13px; }
+.contact-form textarea { min-height: 132px; }
+.button { min-height: 51px; }
+.site-footer { padding-block: 34px; }
+@media (max-width: 980px) {
+  .hero-grid { min-height: 540px; }
+  .section { padding-block: 96px; }
+  .work-card--fix, .work-card--studio { grid-column: span 6; }
+  .work-card--blood { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .nav { min-height: 70px; }
+  .hero { padding-top: 70px; }
+  .hero-grid { min-height: auto; }
+  .hero h1 { font-size: clamp(56px, 13vw, 88px); }
+  .section { padding-block: 82px; }
+  .work-card--fix, .work-card--studio, .work-card--blood { grid-column: 1 / -1; }
+  .work-card--fix .work-visual, .work-card--studio .work-visual { min-height: 250px; }
+  .work-card--blood .work-visual { min-height: 270px; }
+  .work-body { padding: 23px; }
+  .proof-grid { grid-template-columns: repeat(2, 1fr); }
+  .proof-item { padding: 20px 14px; border-bottom: 1px solid var(--line); }
+  .proof-item:nth-child(2) { border-right: 0; }
+  .proof-item:nth-child(3), .proof-item:nth-child(4) { border-bottom: 0; }
+  .proof-item:first-child { padding-left: 14px; }
+}
+@media (max-width: 460px) {
+  .hero h1 { font-size: clamp(50px, 12.8vw, 64px); }
+  .hero-art { min-height: 350px; }
+  .section-title { font-size: clamp(38px, 10vw, 48px); }
+  .proof-item strong { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a::after { transition: none; }
+  .toolkit-card:hover, .journey-card:hover { transform: none; }
+}
