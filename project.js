@@ -21,7 +21,7 @@ const projects = {
       "BloodBridge is a full-stack blood donation management platform designed to make donor discovery and donation request coordination more organized. Users can search active donor profiles by blood group and location, create and manage donation requests, and use dedicated experiences for donor, volunteer, and administrator roles. The platform also includes administrative analytics, funding, profile image uploads, and BloodBridge AI assistance.",
 
     stack:
-      "Frontend: Next.js, React, TypeScript, and Tailwind CSS. Backend: Node.js, Express.js, and TypeScript. Database: MongoDB with Mongoose. Authentication: JWT-based authentication and role-based authorization. Integrations: Google Gemini API for bilingual AI assistance, ImgBB for profile avatar uploads, and Stripe Checkout in test mode for funding. Deployment: Vercel for the frontend and Render for the backend.",
+      "Frontend: Next.js, React, TypeScript, and Tailwind CSS. Backend: Node.js, Express.js, and TypeScript. Database: MongoDB with Mongoose. Authentication: JWT-based authentication and role-based authorization. Integrations: Google Gemini API for bilingual AI assistance, ImgBB for profile avatar uploads, and SSLCommerz for funding. Deployment: Vercel for the frontend and Render for the backend.",
 
     challenges:
       "Key engineering areas included separating the frontend and backend into independently deployed applications, protecting routes and operations according to user roles, and enforcing donation request ownership and status rules on the server. The platform also limits access to private request details, verifies funding on the backend, and provides built-in chatbot guidance when the external Gemini service is unavailable.",
