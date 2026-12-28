@@ -1378,3 +1378,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .contact-link-main > span { display:flex; min-width:0; flex-direction:column; gap:3px; }
 .contact-link--linkedin .linkedin-mark { color:#0a66c2; }
 .hero-socials .social-icon--linkedin .linkedin-mark { color:#0a66c2; }
+
+
+/* Official Facebook mark in the footer */
+.footer-facebook { display:inline-flex; align-items:center; gap:6px; }
+.facebook-mark { display:inline-block; width:15px; height:15px; flex:0 0 15px; vertical-align:middle; }
+.footer-facebook .facebook-mark { color:#1877f2; }
