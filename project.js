@@ -1,6 +1,35 @@
 "use strict";
 
 const projects = {
+  bloodbridge: {
+    title: "BloodBridge",
+    category: "Full-Stack Blood Donation Platform",
+    summary: "A full-stack platform for donor discovery, donation request coordination, and role-based platform management.",
+    demo: "https://bloodbridge-client-ebon.vercel.app/",
+    repo: "https://github.com/sajidraian/bloodbridge-client",
+    serverRepo: "https://github.com/sajidraian/bloodbridge-server",
+    healthCheck: "https://bloodbridge-server-sfgo.onrender.com/api/health",
+    repoLabel: "Frontend Repository ↗",
+    repoText: "View frontend repository ↗",
+    previewLabel: "BRAND ILLUSTRATION",
+    image: "assets/bloodbridge-preview.svg",
+    imageAlt: "BloodBridge brand illustration for a blood donation management platform",
+
+    tags: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Gemini AI"],
+
+    description:
+      "BloodBridge is a full-stack blood donation management platform designed to make donor discovery and donation request coordination more organized. Users can search active donor profiles by blood group and location, create and manage donation requests, and use dedicated experiences for donor, volunteer, and administrator roles. The platform also includes administrative analytics, funding, profile image uploads, and BloodBridge AI assistance.",
+
+    stack:
+      "Frontend: Next.js, React, TypeScript, and Tailwind CSS. Backend: Node.js, Express.js, and TypeScript. Database: MongoDB with Mongoose. Authentication: JWT-based authentication and role-based authorization. Integrations: Google Gemini API for bilingual AI assistance, ImgBB for profile avatar uploads, and Stripe Checkout in test mode for funding. Deployment: Vercel for the frontend and Render for the backend.",
+
+    challenges:
+      "Key engineering areas included separating the frontend and backend into independently deployed applications, protecting routes and operations according to user roles, and enforcing donation request ownership and status rules on the server. The platform also limits access to private request details, verifies funding on the backend, and provides built-in chatbot guidance when the external Gemini service is unavailable.",
+
+    future:
+      "Potential next steps include donor-controlled availability updates with a last-confirmed time, notifications for relevant donation requests, expanded automated testing, and further improvements to accessibility and monitoring."
+  },
+
   bazardor: {
     title: "BazarDor",
     category: "Marketplace",
@@ -239,10 +268,41 @@ function renderProject(project) {
     link.rel = "noopener noreferrer";
   });
 
+  if (repoLink) {
+    repoLink.textContent = project.repoLabel || "GitHub Repository ↗";
+  }
+  if (repoLinkText) {
+    repoLinkText.textContent = project.repoText || "View GitHub repository ↗";
+  }
+
+  [
+    ["serverRepoLink", project.serverRepo],
+    ["serverRepoLinkText", project.serverRepo],
+    ["healthLink", project.healthCheck],
+    ["healthLinkText", project.healthCheck]
+  ].forEach(([id, url]) => {
+    const link = document.getElementById(id);
+    if (!link) return;
+    if (url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+      link.removeAttribute("href");
+    }
+  });
+
   setText(
     "liveNote",
     `Explore ${project.title} directly in your browser using the live demo.`
   );
+
+  const previewLabel = document.getElementById("previewToolbarLabel");
+  if (previewLabel) {
+    previewLabel.textContent = project.previewLabel || "PROJECT PREVIEW";
+  }
 
   const preview = document.getElementById("detailProjectImage");
 
