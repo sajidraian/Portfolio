@@ -29,6 +29,7 @@ A responsive personal portfolio built with HTML, CSS, and JavaScript in a clean 
 
 ## Featured projects
 
+- **BloodBridge** — Full-stack blood donation management platform with donor discovery, donation request workflows, role-based dashboards, administrative analytics, funding, and a bilingual Gemini-powered chatbot. [Live application](https://bloodbridge-client-ebon.vercel.app/) · [Frontend repository](https://github.com/sajidraian/bloodbridge-client) · [Backend repository](https://github.com/sajidraian/bloodbridge-server) · [API health check](https://bloodbridge-server-sfgo.onrender.com/api/health)
 - **StudioSpace** — Peer-to-peer creative workspace and production studio booking platform. [Live website](https://studiospace-client-one.vercel.app/) · [Client repository](https://github.com/sajidraian/studiospace-client) · [Server repository](https://github.com/sajidraian/studiospace-server)
 - **BazarDor** — Digital marketplace web application. [Live website](https://bazardor26.vercel.app/) · [GitHub](https://github.com/sajidraian/BazarDor)
 - **FitLog** — Fitness-focused web application. [Live website](https://fitlog26.netlify.app/) · [GitHub](https://github.com/sajidraian/fitlog-app)
