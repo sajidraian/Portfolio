@@ -290,3 +290,16 @@ img { display: block; max-width: 100%; }
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Supplementary project cards */
+.secondary-work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 16px; }
+.secondary-work { padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); transition: transform .2s,border-color .2s,box-shadow .2s; }
+.secondary-work:hover { transform: translateY(-4px); border-color: rgba(138,184,45,.6); box-shadow: var(--shadow); }
+.secondary-index { color: #8ab82d; font: 700 9px "Space Grotesk",sans-serif; letter-spacing: .13em; }
+.secondary-work h3 { margin: 14px 0 7px; font-size: 21px; letter-spacing: -.04em; }
+.secondary-work p { min-height: 42px; margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.secondary-work .work-tags { margin-bottom: 16px; }
+.secondary-work > a { display: inline-block; margin-right: 15px; color: var(--ink); font-size: 10px; font-weight: 800; }
+.secondary-work > a:hover { color: #7ca72a; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .secondary-work-grid { grid-template-columns: 1fr; } .secondary-work p { min-height: 0; } }
