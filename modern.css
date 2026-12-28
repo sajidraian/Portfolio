@@ -1209,3 +1209,66 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
 @media (max-width: 760px) {
   .menu-toggle { order: 3; }
 }
+
+
+/* Phase 13 — final responsive layout pass */
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .about-grid { gap: 36px; }
+  .work-body { padding: 22px; }
+  .work-body h3 { font-size: clamp(25px, 3.4vw, 32px); }
+}
+
+@media (max-width: 760px) {
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-copy { padding-top: 8px; }
+  .contact-grid { gap: 34px; }
+  .contact-form { width: 100%; }
+  .resume-inner { align-items: flex-start; flex-direction: column; }
+  .resume-actions { width: 100%; }
+  .resume-actions .button { flex: 1 1 180px; }
+  .footer-inner { align-items: flex-start; flex-wrap: wrap; }
+  .footer-inner > p { flex: 1 1 220px; }
+  .footer-social { flex: 1 1 100%; }
+  .footer-bottom { flex-wrap: wrap; }
+  .work-card .work-visual,
+  .work-card--fix .work-visual { height: clamp(190px, 54vw, 260px); }
+  .work-body { padding: 20px; }
+  .work-body h3 { font-size: 30px; }
+  .project-highlights { gap: 9px; }
+  .work-links { gap: 10px 14px; }
+  .secondary-work-grid { gap: 12px; }
+}
+
+@media (max-width: 460px) {
+  .site-header { width: calc(100% - 18px); }
+  .nav { gap: 10px; }
+  .brand { font-size: 19px; }
+  .nav-actions { gap: 7px; }
+  .theme-toggle, .menu-toggle { width: 34px; height: 34px; }
+  .hero-grid { gap: 18px; }
+  .hero-socials .social-icon { width: 36px; height: 36px; }
+  .section { padding-block: 64px; }
+  .section-title { overflow-wrap: anywhere; }
+  .work-body { padding: 17px; }
+  .work-body h3 { font-size: 27px; }
+  .work-topline { gap: 8px; font-size: 8px; }
+  .work-tags { gap: 6px; }
+  .work-tags span { padding: 6px 8px; }
+  .work-links a { overflow-wrap: anywhere; }
+  .resume-actions { flex-direction: column; }
+  .resume-actions .button { width: 100%; flex-basis: auto; }
+  .contact-form { padding: 19px; }
+  .footer-inner { flex-direction: column; }
+  .footer-inner > p { flex: auto; }
+  .footer-social { flex: auto; }
+  .footer-bottom { flex-direction: column; gap: 7px; }
+}
+
+@media (hover: none) {
+  .work-card:hover,
+  .secondary-work:hover,
+  .journey-card:hover,
+  .toolkit-card:hover { transform: none; box-shadow: none; }
+}
