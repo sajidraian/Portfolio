@@ -1354,3 +1354,14 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
 .contact-link--github .contact-link-main > span { min-width:0; }
 .footer-github { display:inline-flex; align-items:center; gap:6px; }
 .footer-github .github-mark { width:15px; height:15px; flex-basis:15px; }
+
+
+/* Recruiter-focused polish: clear hero actions and evidence-led skills */
+.hero-actions { margin-top: 30px; }
+.hero-actions .button { min-width: 158px; }
+.hero-socials { margin-top: 28px; }
+.skill-evidence { margin: 17px 0 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.65; }
+.skill-evidence strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #8ab82d; outline-offset: 4px; }
+@media (max-width: 640px) { .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .hero-actions .button { min-width: 0; padding-inline: 12px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .hero-actions .button, .work-card, .work-visual img { transition: none !important; } }
