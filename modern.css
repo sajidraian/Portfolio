@@ -1365,3 +1365,16 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #8ab82d; outline-offset: 4px; }
 @media (max-width: 640px) { .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .hero-actions .button { min-width: 0; padding-inline: 12px; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .hero-actions .button, .work-card, .work-visual img { transition: none !important; } }
+
+
+/* Official LinkedIn and email marks across profile and contact links */
+.linkedin-mark,.email-mark { display:inline-block; width:22px; height:22px; flex:0 0 22px; vertical-align:middle; }
+.hero-socials .social-icon .linkedin-mark,
+.hero-socials .social-icon .email-mark { width:19px; height:19px; flex-basis:19px; }
+.contact-link-main > .linkedin-mark,
+.contact-link-main > .email-mark { width:23px; height:23px; flex-basis:23px; color:var(--ink); }
+.footer-linkedin { display:inline-flex; align-items:center; gap:6px; }
+.footer-linkedin .linkedin-mark { width:15px; height:15px; flex-basis:15px; }
+.contact-link-main > span { display:flex; min-width:0; flex-direction:column; gap:3px; }
+.contact-link--linkedin .linkedin-mark { color:#0a66c2; }
+.hero-socials .social-icon--linkedin .linkedin-mark { color:#0a66c2; }
