@@ -990,3 +990,70 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
  .experience-card { min-height:0; padding:22px; }
  .nav-links { max-height:min(70vh,440px); overflow:auto; }
 }
+
+
+/* Phase 07 — technical skills and problem-solving presentation */
+.toolkit-section { padding-block:94px; }
+.toolkit-section > .container > .reveal { max-width:720px; margin-bottom:34px; }
+.toolkit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.toolkit-card {
+  position:relative; min-height:250px; padding:26px;
+  border:1px solid var(--line); border-radius:15px;
+  background:var(--surface); box-shadow:0 7px 24px rgba(25,35,65,.035);
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.toolkit-card:hover { transform:translateY(-4px); }
+.toolkit-card .toolkit-number { display:flex; align-items:center; gap:9px; margin-bottom:26px; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.toolkit-card .toolkit-number i { color:var(--muted); font-style:normal; opacity:.55; }
+.toolkit-card h3 { margin-bottom:9px; font-size:23px; letter-spacing:-.045em; }
+.toolkit-card > p { max-width:440px; font-size:13px; line-height:1.75; }
+.toolkit-card .skill-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+.toolkit-card .skill-list span {
+  padding:7px 10px; border:1px solid var(--line); border-radius:7px;
+  color:var(--ink); font-size:10px; font-weight:700;
+}
+.toolkit-footnote { margin-top:24px; font-size:11px; }
+.problem-solving-section { padding-block:94px; background:var(--bg); }
+.problem-solving-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; align-items:stretch; }
+.problem-solving-copy { align-self:center; padding:16px 12px 16px 0; }
+.problem-solving-copy .section-title { margin-bottom:16px; }
+.problem-highlight {
+  position:relative; display:flex; flex-direction:column; align-items:flex-start;
+  min-height:270px; padding:30px; overflow:hidden; border-radius:16px;
+  color:#f4f6fb; background:#202b4b; box-shadow:0 18px 40px rgba(25,35,65,.12);
+}
+.problem-highlight::after {
+  content:""; position:absolute; width:210px; height:210px; right:-75px; top:-75px;
+  border:1px solid rgba(255,255,255,.15); border-radius:50%;
+  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);
+}
+.problem-icon { display:grid; width:38px; height:38px; place-items:center; margin-bottom:28px; border-radius:10px; color:#202b4b; background:#dce5ff; font-size:12px; font-weight:800; }
+.problem-eyebrow,.problem-foundations-label { color:#b7c4e6; font-size:9px; font-weight:800; letter-spacing:.16em; }
+.problem-highlight h3 { margin:9px 0 0; color:#fff; font:600 clamp(38px,4vw,52px)/1 "DM Sans",sans-serif; letter-spacing:-.07em; }
+.problem-highlight p { margin:9px 0 18px; color:#d4dbee; font-size:14px; }
+.problem-category { margin-top:auto; padding:7px 11px; border:1px solid rgba(255,255,255,.22); border-radius:7px; color:#f4f6fb; font-size:10px; font-weight:700; }
+.problem-foundations {
+  grid-column:1 / -1; display:grid; grid-template-columns:1.2fr repeat(3,1fr);
+  gap:14px; align-items:center; padding:22px 25px; border:1px solid var(--line);
+  border-radius:14px; background:var(--surface);
+}
+.problem-foundations-label { color:#7180a3; }
+.problem-foundations > div { display:flex; flex-direction:column; gap:3px; padding-left:15px; border-left:1px solid var(--line); }
+.problem-foundations strong { color:var(--ink); font-size:12px; }
+.problem-foundations span:not(.problem-foundations-label) { color:var(--muted); font-size:10px; line-height:1.5; }
+#problem-solving { scroll-margin-top:110px; }
+@media(max-width:900px) {
+ .problem-foundations { grid-template-columns:repeat(3,1fr); }
+ .problem-foundations-label { grid-column:1/-1; }
+}
+@media(max-width:760px) {
+ .toolkit-grid { grid-template-columns:1fr; }
+ .toolkit-card { min-height:0; padding:23px; }
+ .toolkit-card .toolkit-number { margin-bottom:18px; }
+ .problem-solving-grid { grid-template-columns:1fr; }
+ .problem-solving-copy { padding:0; }
+ .problem-highlight { min-height:240px; }
+ .problem-foundations { grid-template-columns:1fr; gap:13px; }
+ .problem-foundations-label { grid-column:auto; }
+ .problem-foundations > div { padding:0 0 0 12px; }
+}
