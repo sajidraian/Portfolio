@@ -12,6 +12,8 @@ if (navToggle && navLinks) {
 
   navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
+      const moreMenu = link.closest(".nav-more");
+      if (moreMenu) moreMenu.removeAttribute("open");
       navLinks.classList.remove("open");
       navToggle.setAttribute("aria-expanded", "false");
       navToggle.setAttribute("aria-label", "Toggle navigation");
@@ -55,6 +57,7 @@ if (contactForm) {
   const root = document.documentElement;
   const toggle = document.getElementById("themeToggle");
   const icon = document.getElementById("themeIcon");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   const storageKey = "sajid-portfolio-theme";
 
   const readTheme = () => {
@@ -70,6 +73,7 @@ if (contactForm) {
     root.dataset.theme = theme;
     const dark = theme === "dark";
     if (icon) icon.textContent = dark ? "☀" : "☾";
+    if (themeColor) themeColor.setAttribute("content", dark ? "#111522" : "#fbfbfa");
     if (toggle) {
       const label = dark ? "Switch to light mode" : "Switch to dark mode";
       toggle.setAttribute("aria-label", label);
