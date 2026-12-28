@@ -1298,3 +1298,11 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
 @media(max-width:900px) { .education-grid { grid-template-columns:1fr 1fr; } .education-card--current { grid-column:1/-1; } }
 @media(max-width:600px) { .education-grid { grid-template-columns:1fr; } .education-card--current { grid-column:auto; } .education-card { padding:22px; } }
 @media(hover:none) { .education-card:hover { transform:none; box-shadow:0 12px 35px rgba(25,35,65,.045); } }
+
+
+/* Official institution logos in the education cards */
+.education-logo--image { overflow:hidden; padding:5px; }
+.education-logo--image img { display:block; width:100%; height:100%; object-fit:contain; border-radius:inherit; }
+.education-logo--ugv.education-logo--image { background:#fff; border:1px solid var(--line); }
+.education-logo--college.education-logo--image,
+.education-logo--school.education-logo--image { background:#fff; border:1px solid var(--line); }
