@@ -1306,3 +1306,41 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
 .education-logo--ugv.education-logo--image { background:#fff; border:1px solid var(--line); }
 .education-logo--college.education-logo--image,
 .education-logo--school.education-logo--image { background:#fff; border:1px solid var(--line); }
+
+/* Selected work — clearer at-a-glance project layout */
+.work-section .work-head { margin-bottom: 30px; }
+.work-section .section-intro { max-width: 610px; }
+.work-count { padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.work-card,
+.work-card--fix,
+.work-card--studio,
+.work-card--blood { grid-column: auto; display: flex; flex-direction: column; }
+.work-visual,
+.work-card--blood .work-visual { min-height: 0; height: 190px; flex: 0 0 190px; }
+.work-visual img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.work-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+.work-topline { align-items: center; font-size: 8px; letter-spacing: .1em; }
+.work-body h3 { margin: 9px 0 6px; font-size: 25px; }
+.work-body > p { min-height: 0; margin: 0 0 14px; font-size: 12px; line-height: 1.65; }
+.project-highlights { display: grid; gap: 7px; margin: 0 0 16px; padding: 0; list-style: none; }
+.project-highlights li { position: relative; padding-left: 15px; color: var(--ink); font-size: 11px; line-height: 1.45; }
+.project-highlights li::before { content: "↗"; position: absolute; left: 0; color: #83ad2e; font-weight: 800; }
+.work-body .work-tags { gap: 6px; margin: auto 0 15px; padding-top: 12px; }
+.work-tags span { padding: 5px 7px; font-size: 8px; }
+.work-links { gap: 9px 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+.work-links a { font-size: 10px; }
+.work-more { grid-column: 1 / -1; margin-top: 0; }
+.secondary-work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.secondary-work { min-width: 0; }
+@media (max-width: 980px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-more { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .work-grid, .secondary-work-grid { grid-template-columns: 1fr; }
+  .work-visual, .work-card--blood .work-visual { height: 205px; flex-basis: 205px; }
+  .work-more { align-items: flex-start; flex-direction: column; }
+  .work-count { white-space: normal; }
+}
+
