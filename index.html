@@ -40,13 +40,19 @@
       </a>
 
       <div class="nav-links" id="navLinks">
-        <a class="active" href="#about">About</a>
-        <a href="#experience">Experience</a>
+        <a class="active" href="#experience">Experience</a>
         <a href="#achievements">Achievements</a>
         <a href="#toolkit">Skills</a>
         <a href="#problem-solving">Problem Solving</a>
         <a href="#work">Projects</a>
-        <a href="#contact">Contact</a>
+        <details class="nav-more">
+          <summary>More <span aria-hidden="true">⌄</span></summary>
+          <div class="nav-more-menu">
+            <a href="#about">About me</a>
+            <a href="#contact">Contact</a>
+            <a href="assets/sajid-resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+          </div>
+        </details>
       </div>
 
       <div class="nav-actions">
@@ -332,7 +338,7 @@
         <div class="contact-copy reveal">
           <span class="section-label">05 / Get in touch</span>
           <h2 class="section-title">Have an idea?<br><span class="accent-text">Let's talk.</span></h2>
-          <p>I'm open to connecting with developers, discussing projects and exploring internship or junior-level opportunities. Send a message and let's start a conversation.</p>
+          <p>I’m open to connecting with fellow developers, collaborating on meaningful projects and exploring internship or junior frontend/full-stack opportunities. If you have an idea or opportunity in mind, I’d be glad to hear from you.</p>
           <div class="contact-links">
             <a class="contact-link" href="mailto:raian.12511010.cse@gmail.com"><span><small>EMAIL</small><strong>raian.12511010.cse@gmail.com</strong></span><b>↗</b></a>
             <a class="contact-link" href="https://github.com/sajidraian" target="_blank" rel="noopener noreferrer"><span><small>GITHUB</small><strong>github.com/sajidraian</strong></span><b>↗</b></a>
@@ -341,16 +347,16 @@
         </div>
 
         <form class="contact-form reveal" id="contactForm">
-          <h3>Send a message</h3>
-          <p>Complete the fields below. Your email app will open with the message ready to send.</p>
+          <div class="contact-form-heading"><span>LET’S CONNECT</span><h3>Start a conversation.</h3></div>
+          <p>Share a little context below. Your default email app will open with the message prepared for you.</p>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" placeholder="Your name" required>
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" placeholder="What would you like to discuss?" required></textarea>
-          <button class="button button-primary" type="submit">Prepare email <span class="button-arrow" aria-hidden="true">↗</span></button>
-          <small class="form-note">This form uses your email app; it does not store or send data to a server.</small>
+          <button class="button button-primary" type="submit">Open email draft <span class="button-arrow" aria-hidden="true">↗</span></button>
+          <small class="form-note">Your message stays in your email app until you choose to send it. This website does not store form submissions.</small>
         </form>
       </div>
     </section>
