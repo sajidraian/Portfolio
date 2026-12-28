@@ -1384,3 +1384,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .footer-facebook { display:inline-flex; align-items:center; gap:6px; }
 .facebook-mark { display:inline-block; width:15px; height:15px; flex:0 0 15px; vertical-align:middle; }
 .footer-facebook .facebook-mark { color:#1877f2; }
+
+
+/* Featured project order: BloodBridge → StudioSpace → FixMate */
+.work-card--blood { order: 1 !important; }
+.work-card--studio { order: 2 !important; }
+.work-card--fix { order: 3 !important; }
+.work-more { order: 4 !important; }
