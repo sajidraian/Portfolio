@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">BloodBridge project illustration</title>
+  <desc id="desc">A branded illustration for BloodBridge, a blood donation management platform, with a red blood drop, connected donor nodes, and platform feature cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7f7"/>
+      <stop offset="1" stop-color="#f5f8ff"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#a9152d"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fffafa"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#7f1d1d" flood-opacity=".10"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="34" fill="url(#bg)"/>
+  <circle cx="1060" cy="85" r="180" fill="#fee2e2" opacity=".55"/>
+  <circle cx="120" cy="610" r="210" fill="#dbeafe" opacity=".48"/>
+  <path d="M0 495 C220 410 340 700 590 605 S990 470 1200 560 V675 H0Z" fill="#fff" opacity=".62"/>
+  <g opacity=".65" stroke="#f0a6ad" stroke-width="4" fill="none">
+    <path d="M770 200 L930 120 L1040 245 L905 385 L1080 480"/>
+    <path d="M770 200 L700 395 L905 385"/>
+  </g>
+  <g fill="#fff" stroke="#ef9aa3" stroke-width="5">
+    <circle cx="770" cy="200" r="22"/><circle cx="930" cy="120" r="18"/>
+    <circle cx="1040" cy="245" r="22"/><circle cx="905" cy="385" r="20"/>
+    <circle cx="1080" cy="480" r="17"/><circle cx="700" cy="395" r="16"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="82" y="92" width="610" height="490" rx="30" fill="url(#card)" stroke="#f3d9dc"/>
+  </g>
+  <g transform="translate(128 132)">
+    <rect width="58" height="58" rx="18" fill="url(#red)"/>
+    <path d="M29 9 C22 22 13 31 13 40 C13 49 20 55 29 55 C38 55 45 49 45 40 C45 31 36 22 29 9Z" fill="#fff"/>
+    <path d="M22 41 C22 46 25 49 30 49" stroke="#fecaca" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="205" y="170" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#a9152d">BLOOD DONATION PLATFORM</text>
+  <text x="128" y="272" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800" letter-spacing="-2" fill="#17233d">BloodBridge</text>
+  <text x="132" y="322" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#64748b">Connecting donors with people in need.</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">
+    <rect x="128" y="380" width="205" height="58" rx="16" fill="#fff1f2" stroke="#fecdd3"/>
+    <circle cx="157" cy="409" r="10" fill="#dc3545"/>
+    <text x="179" y="416" fill="#7f1d1d">Find donors</text>
+    <rect x="350" y="380" width="285" height="58" rx="16" fill="#fef2f2" stroke="#fecdd3"/>
+    <path d="M375 399 h22 v20 h-22z M380 394 h12" stroke="#dc3545" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="411" y="416" fill="#7f1d1d">Donation requests</text>
+    <rect x="128" y="454" width="205" height="58" rx="16" fill="#eff6ff" stroke="#bfdbfe"/>
+    <path d="M148 483 l9 9 17 -20" stroke="#2563eb" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="185" y="490" fill="#1e40af">Role-based tools</text>
+    <rect x="350" y="454" width="285" height="58" rx="16" fill="#eff6ff" stroke="#bfdbfe"/>
+    <path d="M375 478 q12 -17 24 0 q-12 18 -24 0z" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <circle cx="387" cy="478" r="4" fill="#2563eb"/>
+    <text x="411" y="490" fill="#1e40af">BloodBridge AI</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="760" y="240" width="300" height="240" rx="34" fill="#fff" stroke="#f2d4d8"/>
+  </g>
+  <path d="M910 285 C879 336 848 365 848 398 C848 435 875 461 910 461 C945 461 972 435 972 398 C972 365 941 336 910 285Z" fill="url(#red)"/>
+  <path d="M884 406 C884 425 896 438 914 440" stroke="#fecaca" stroke-width="9" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g transform="translate(855 520)" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#a9152d">
+    <rect x="0" y="0" width="112" height="42" rx="13" fill="#fff1f2"/>
+    <text x="56" y="27" text-anchor="middle">DONORS</text>
+    <rect x="126" y="0" width="136" height="42" rx="13" fill="#eff6ff"/>
+    <text x="194" y="27" text-anchor="middle" fill="#1d4ed8">COMMUNITY</text>
+  </g>
+  <text x="82" y="630" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#94a3b8">FULL-STACK PROJECT · NEXT.JS · NODE.JS · MONGODB</text>
+</svg>
