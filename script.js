@@ -17,6 +17,14 @@ if (navToggle && navLinks) {
       navToggle.setAttribute("aria-label", "Toggle navigation");
     });
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.focus();
+    }
+  });
 }
 
 const year = document.getElementById("year");
@@ -105,6 +113,8 @@ if ("IntersectionObserver" in window && navLinks && observedSections.length) {
       navLinks.querySelectorAll("a").forEach((link) => {
         const current = link.getAttribute("href") === "#" + entry.target.id;
         link.classList.toggle("active", current);
+        if (current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     });
   }, { rootMargin: "-35% 0px -55% 0px" });
