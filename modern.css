@@ -1344,3 +1344,13 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
   .work-count { white-space: normal; }
 }
 
+
+
+/* Official GitHub mark across profile and contact links */
+.github-mark { display:inline-block; width:18px; height:18px; flex:0 0 18px; vertical-align:middle; }
+.hero-socials .social-icon--github .github-mark { width:19px; height:19px; }
+.contact-link-main { display:flex; align-items:center; gap:13px; min-width:0; }
+.contact-link-main > .github-mark { width:23px; height:23px; flex-basis:23px; color:var(--ink); }
+.contact-link--github .contact-link-main > span { min-width:0; }
+.footer-github { display:inline-flex; align-items:center; gap:6px; }
+.footer-github .github-mark { width:15px; height:15px; flex-basis:15px; }
