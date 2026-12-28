@@ -1103,3 +1103,16 @@ body { background:var(--bg); color:var(--ink); font-family:"DM Sans",sans-serif;
  .work-count { display:none; }
  .secondary-work p { min-height:0; }
 }
+
+
+/* Keep featured case studies in the intended reading order */
+.work-card--fix { order:1; }
+.work-card--studio { order:2; }
+.work-card--blood { order:3; }
+.work-more { order:4; }
+@media(max-width:760px) {
+ .work-card--fix { order:1; }
+ .work-card--studio { order:2; }
+ .work-card--blood { order:3; }
+ .work-more { order:4; }
+}
