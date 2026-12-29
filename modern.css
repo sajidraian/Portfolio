@@ -1461,3 +1461,47 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   object-position: center;
   border-radius: 4px;
 }
+
+
+/* Final UGV logo fit: use a wider frame for the university's horizontal wordmark */
+.education-card--current .education-card-top {
+  align-items: center;
+  min-height: 66px;
+}
+.education-card .education-logo--ugv.education-logo--image {
+  display: flex;
+  flex: 0 0 118px;
+  width: 118px;
+  min-width: 118px;
+  height: 66px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.education-card .education-logo--ugv.education-logo--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+}
+.education-card--current .education-status {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .education-card .education-logo--ugv.education-logo--image {
+    flex-basis: 108px;
+    width: 108px;
+    min-width: 108px;
+    height: 62px;
+  }
+}
