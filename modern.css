@@ -1567,3 +1567,66 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     grid-column: auto;
   }
 }
+
+
+/* Achievement evidence — real contest award photo */
+.experience-card--achievement {
+  overflow: hidden;
+  gap: 0;
+}
+.experience-card--achievement .journey-meta {
+  display: block;
+  margin-bottom: 16px;
+}
+.achievement-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 245px;
+  margin: 0 0 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+.achievement-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .35s ease;
+}
+.achievement-photo:hover img {
+  transform: scale(1.025);
+}
+.achievement-photo-caption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 7px;
+  color: #fff;
+  background: rgba(18,24,38,.72);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+}
+.experience-card--achievement h3 {
+  margin: 0 0 10px;
+}
+.experience-card--achievement p {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .achievement-photo {
+    max-height: 220px;
+    margin-bottom: 17px;
+  }
+}
