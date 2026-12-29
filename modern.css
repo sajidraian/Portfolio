@@ -1630,3 +1630,320 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     margin-bottom: 17px;
   }
 }
+
+
+/* A clearer split between the current learning journey and a featured achievement */
+.experience-section,
+.achievement-section {
+  padding-block: clamp(76px, 8vw, 112px);
+}
+.experience-heading,
+.achievement-heading {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+.experience-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.experience-lead-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 0 0, rgba(138,184,45,.12), transparent 56%),
+    var(--surface);
+  box-shadow: 0 12px 34px rgba(25,35,65,.045);
+}
+.experience-current-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.experience-current-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4c9b70;
+  box-shadow: 0 0 0 4px rgba(76,155,112,.13);
+}
+.experience-lead-card h3 {
+  max-width: 520px;
+  margin: 24px 0 14px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(28px, 3.2vw, 41px);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+.experience-lead-card > p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.experience-now {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.experience-now-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.experience-now strong {
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  letter-spacing: -.025em;
+}
+.experience-focus-list {
+  display: grid;
+  gap: 12px;
+}
+.experience-focus-card {
+  display: grid;
+  grid-template-columns: 38px minmax(0,1fr);
+  gap: 15px;
+  align-items: start;
+  padding: 21px 22px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 7px 22px rgba(25,35,65,.035);
+}
+.experience-focus-number {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface-2);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+.experience-focus-kicker {
+  color: #7887a7;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.experience-focus-card h3 {
+  margin: 6px 0 5px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.experience-focus-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Achievement feature: full photo on one side, recognition details on the other */
+.achievement-section {
+  background: var(--surface-2);
+}
+.achievement-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  min-height: 440px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 14px 40px rgba(25,35,65,.07);
+}
+.achievement-media {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 440px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px;
+  background: #171b24;
+}
+.achievement-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  object-position: center;
+}
+.achievement-media-label {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 7px;
+  color: #fff;
+  background: rgba(14,18,26,.72);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  backdrop-filter: blur(9px);
+}
+.achievement-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 52px);
+}
+.achievement-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a6621;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.achievement-rank i {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  color: #8a6621;
+  background: rgba(198,160,77,.16);
+  font-style: normal;
+  font-size: 12px;
+}
+.achievement-copy h3 {
+  margin: 22px 0 13px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(26px, 3vw, 37px);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+.achievement-copy > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.achievement-copy > p strong {
+  color: var(--ink);
+}
+.achievement-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 28px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.achievement-result-number {
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.08em;
+}
+.achievement-result > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.achievement-result strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.achievement-result small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.achievement-note {
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+#experience,
+#achievements {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 900px) {
+  .experience-layout {
+    grid-template-columns: 1fr;
+  }
+  .experience-lead-card {
+    min-height: 0;
+  }
+  .achievement-feature {
+    grid-template-columns: 1fr 1fr;
+  }
+  .achievement-media {
+    min-height: 400px;
+  }
+}
+@media (max-width: 640px) {
+  .experience-section,
+  .achievement-section {
+    padding-block: 68px;
+  }
+  .experience-heading,
+  .achievement-heading {
+    margin-bottom: 25px;
+  }
+  .experience-lead-card {
+    padding: 25px 22px;
+  }
+  .experience-focus-card {
+    grid-template-columns: 32px minmax(0,1fr);
+    gap: 12px;
+    padding: 17px;
+  }
+  .experience-focus-number {
+    width: 32px;
+    height: 32px;
+  }
+  .achievement-feature {
+    grid-template-columns: 1fr;
+  }
+  .achievement-media {
+    min-height: 0;
+    height: clamp(260px, 75vw, 390px);
+    padding: 12px;
+  }
+  .achievement-media img {
+    max-height: 100%;
+  }
+  .achievement-copy {
+    padding: 27px 23px 30px;
+  }
+}
