@@ -1425,3 +1425,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 600px) {
   .education-card .education-institution-title { font-size: 25px; }
 }
+
+
+/* Keep the supplied UGV mark fully visible without circular clipping */
+.education-logo--ugv.education-logo--image {
+  border-radius: 12px;
+  padding: 4px;
+}
+.education-logo--ugv.education-logo--image img {
+  border-radius: 6px;
+  object-fit: contain;
+}
