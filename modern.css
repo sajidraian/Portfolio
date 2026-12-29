@@ -1505,3 +1505,65 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     height: 62px;
   }
 }
+
+
+/* Featured project cards — equal sizing across BloodBridge, StudioSpace and FixMate */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+.work-grid > .work-card {
+  display: flex;
+  flex-direction: column;
+  grid-column: auto;
+  min-width: 0;
+  min-height: 100%;
+}
+.work-grid > .work-card .work-visual {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 18vw, 220px);
+  min-height: 0;
+  flex: 0 0 clamp(180px, 18vw, 220px);
+  overflow: hidden;
+}
+.work-grid > .work-card .work-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.work-grid > .work-card .work-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+}
+.work-grid > .work-card .work-body > p {
+  min-height: 0;
+}
+@media (max-width: 980px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-grid > .work-more {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-grid > .work-card .work-visual {
+    height: 205px;
+    flex-basis: 205px;
+  }
+  .work-grid > .work-more {
+    grid-column: auto;
+  }
+}
