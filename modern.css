@@ -1391,3 +1391,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .work-card--studio { order: 2 !important; }
 .work-card--fix { order: 3 !important; }
 .work-more { order: 4 !important; }
+
+
+/* Education hierarchy — institution first, qualification and timeline secondary */
+.education-card .education-institution-title {
+  margin: 12px 0 8px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(22px, 2.35vw, 29px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.055em;
+}
+.education-card .education-degree {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.education-card .education-level {
+  margin-top: 2px;
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.education-card .education-location {
+  margin-top: 8px;
+  font-size: 10px;
+}
+.education-card-footer {
+  font-size: 8px;
+}
+@media (max-width: 600px) {
+  .education-card .education-institution-title { font-size: 25px; }
+}
